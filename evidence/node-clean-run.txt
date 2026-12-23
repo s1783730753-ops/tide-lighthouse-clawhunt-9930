@@ -1,0 +1,24 @@
+Fresh temporary ZIP extraction; no downloads or npm install.
+v24.24.0 / Linux / x86_64
+$ node --test 03-game/qa/test.cjs
+✔ A: independent map matches runnable artifact and named stations (2.996709ms)
+✔ B: tide boundaries, repeatability and submerged low piers (0.31061ms)
+✔ C: legal input replay, 14 transitions, 3 lamps, 0 deaths, stable finish (15.256887ms)
+✔ D: input solver independently regenerates same route (14.220375ms)
+✔ E: falling in the sea costs one fall and returns to last lamp, with time retained (1.596343ms)
+✔ F: a stationary player rides both moving axes without slipping (0.802891ms)
+✔ G: coyote window and its expiry (0.585374ms)
+✔ H: jump input just before landing is buffered but holding jump does not double-jump (0.255206ms)
+✔ I: underside does not act like solid top; out-of-order light cannot win (0.468466ms)
+✔ J: restart resets time, falls, lamps and starting position (0.443839ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 208.400719
+
+PASS: clean-source rebuild produced byte-identical PLAY-OFFLINE.html and browser-smoke.html.
+PASS: node --check accepted all four runtime JS files.

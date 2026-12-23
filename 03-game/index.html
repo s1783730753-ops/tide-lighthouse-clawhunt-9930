@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071923"><title>潮汐灯塔 · 海岸信号局</title><link rel="stylesheet" href="style.css"><body>
+<main><header><div class="sigil" aria-hidden="true">✷</div><div><small>COASTAL SIGNAL AUTHORITY</small><strong>海岸信号局 <em>/</em> 航标维护处</strong></div><span class="issue">FIELD RECORD &nbsp; 003<br>西岸 · 夜班巡检</span></header>
+<section class="console" aria-label="潮汐灯塔游戏">
+<div class="toolbar"><span><b class="statuslamp"></b> SIGNAL FIELD <i>／</i> 近岸遥测</span><span id="sector">第一海区 · 旧港</span></div>
+<div id="stage"><canvas id="scene" width="960" height="540" role="img" aria-label="灯塔海岸、悬浮栈桥与当前海面，键盘或屏幕按钮操控巡灯员。"></canvas>
+<div id="veil"><div class="card"><div class="eyebrow" id="kicker">沿岸信号录 &nbsp; • &nbsp; 03 / 夜潮</div><h1 id="headline">潮汐灯塔</h1><p class="english" id="subtitle">TIDEBOUND &nbsp; / &nbsp; LIGHTHOUSE</p><p id="brief">穿过三段潮汐栈道，依次点亮沿岸航灯。低滩会被淹没，等海水回落再起跳。</p><button id="primary">开始巡灯 <span>→</span></button></div></div></div>
+<div class="telemetry"><div><label>灯站 / SIGNAL</label><strong id="lights">○ ○ ○</strong></div><div><label>潮位 / TIDE</label><strong id="tide">低潮</strong><div class="meter"><i id="bar"></i></div></div><div><label>用时 / SHIFT</label><strong id="time">00:00</strong></div><div><label>落水 / FALLS</label><strong id="falls">00</strong></div></div></section>
+<div class="controls"><div class="pad"><button id="left" aria-label="向左移动">◀</button><button id="right" aria-label="向右移动">▶</button><button id="jump" aria-label="跳跃">跳跃 ↑</button></div><div class="utility"><button id="pause" disabled>暂停 P</button><button id="restart" disabled>重开 R</button></div></div>
+<footer><span><kbd>←</kbd> <kbd>→</kbd> / A D 移动 &nbsp; <kbd>空格</kbd> / W 跳跃</span><span>航灯自动记录进度 · 刷新后重置</span></footer>
+<p id="announce" aria-live="polite" class="sr"></p></main>
+<script src="level.js"></script><script src="engine.js"></script><script src="view.js"></script><script src="app.js"></script></body></html>

@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Tide Lighthouse: real browser smoke</title><style>body{font:14px monospace;margin:8px}iframe{border:0;height:790px;display:block}pre{white-space:pre-wrap}</style>
+<h1>Browser smoke</h1><pre id="result">PENDING</pre><div id="host"></div>
+<script id="exactEntry" type="application/json">__ENTRY_JSON__</script>
+<script>
+(async()=>{
+ const checks=[],errors=[];function check(name,val,detail=''){checks.push({name,pass:!!val,detail});}
+ const exact=JSON.parse(document.getElementById('exactEntry').textContent);
+ // Deterministic clock for browser testing only. Target HTML bytes are identical except
+ // for this prelude inserted before app code. The renderer, DOM, CSS and handlers are real.
+ const prelude='<scr'+'ipt>window.__qaErrors=[];addEventListener("error",e=>__qaErrors.push(e.message));let __q=[],__t=20;window.requestAnimationFrame=fn=>(__q.push(fn),__q.length);window.__tick=n=>{for(let j=0;j<n;j++){__t+=1000/60;let batch=__q.splice(0);batch.forEach(fn=>fn(__t))}};</scr'+'ipt>';
+ const isHttp=/^https?:$/.test(location.protocol);
+ let scope=[];
+ for(const width of [1000,320]){
+  const frame=document.createElement('iframe');frame.width=width;frame.style.width=width+'px';frame.title='game test '+width;
+  const done=new Promise((res,rej)=>{frame.onload=()=>res();frame.onerror=()=>rej(Error('iframe load'));});
+  frame.srcdoc=exact.replace('<script src=',prelude+'<script src=');if(frame.srcdoc===exact)frame.srcdoc=exact.replace('<script>',prelude+'<script>');
+  document.getElementById('host').append(frame);await done;
+  const w=frame.contentWindow,d=w.document,el=id=>d.getElementById(id);const tick=n=>w.__tick(n);
+  tick(1);
+  const key=(name,on)=>w.dispatchEvent(new w.KeyboardEvent(on?'keydown':'keyup',{code:name,bubbles:true,cancelable:true}));
+  const rect=el=>el.getBoundingClientRect();
+  function coat(){const pix=el('scene').getContext('2d').getImageData(0,0,960,540).data;let xx=0,yy=0,n=0;for(let i=0;i<pix.length;i+=4){if(pix[i]===233&&pix[i+1]===169&&pix[i+2]===86){xx+=(i/4)%960;yy+=Math.floor(i/4/960);n++}}return{x:n?xx/n:0,y:n?yy/n:0,n}}
+  const r=rect(el('stage')),b=rect(el('primary')),all=d.documentElement.scrollWidth;
+  check(width+' layout/primary-in-stage',all<=width+1&&b.left>=r.left&&b.right<=r.right+.5&&b.top>=r.top-.5&&b.bottom<=r.bottom+.5,{scrollWidth:all,viewport:w.innerWidth,stage:[r.width,r.height],button:[b.left,b.top,b.right,b.bottom]});
+  check(width+' initial title',!el('veil').hidden&&el('headline').textContent.includes('潮汐灯塔'));
+  el('primary').click();tick(2);const p0=coat();check(width+' start and Canvas pixels',el('veil').hidden&&p0.n>=8,p0);
+  key('ArrowRight',true);tick(17);key('ArrowRight',false);const p1=coat();
+  check(width+' keyboard movement',p1.x>p0.x+30,{before:p0.x,after:p1.x});
+  key('Space',true);tick(9);key('Space',false);const p2=coat();check(width+' keyboard jump',p2.y<p1.y-40,{before:p1.y,after:p2.y});
+  key('KeyP',true);key('KeyP',false);const t=el('time').textContent,before=el('scene').toDataURL();tick(150);
+  check(width+' pause freezes scene/time',!el('veil').hidden&&el('headline').textContent.includes('暂停')&&t===el('time').textContent&&before===el('scene').toDataURL());
+  el('primary').click();tick(70);check(width+' resume',el('veil').hidden&&el('time').textContent!==t);
+  el('restart').click();tick(2);const pre=coat();
+  const point=(id,kind,k)=>el(id).dispatchEvent(new w.PointerEvent(kind,{bubbles:true,cancelable:true,pointerType:'touch',pointerId:k,isPrimary:k===9}));
+  point('right','pointerdown',9);point('jump','pointerdown',10);tick(12);const air=coat();point('jump','pointerup',10);point('right','pointerup',9);
+  check(width+' two simultaneous pointer handlers',air.x>pre.x+12&&air.y<pre.y-30,{before:pre,after:air});
+  w.dispatchEvent(new w.Event('blur'));tick(1);check(width+' focus-loss pause',el('headline').textContent.includes('暂停')&&!el('veil').hidden);
+  el('restart').click();tick(1);check(width+' reset',el('time').textContent==='00:00'&&el('falls').textContent==='00'&&(!el('lights').textContent.includes('●')));
+  errors.push(...w.__qaErrors);scope.push(width);frame.remove()
+ }
+ check('runtime errors absent',!errors.length,errors);
+ const pass=checks.every(v=>v.pass);const result={status:pass?'PASS':'FAIL',scope:'Real browser CSS/Canvas DOM, synthetic keyboard and multi-pointer handlers, controlled RAF; physical devices not tested.',widths:scope,userAgent:navigator.userAgent,checks};document.getElementById('result').textContent=JSON.stringify(result,null,2);document.title=result.status+' Tide Lighthouse smoke';
+})().catch(e=>{document.getElementById('result').textContent='FAIL '+String(e)+' '+e.stack;document.title='FAIL Tide Lighthouse smoke'});
+</script></html>

@@ -1,0 +1,180 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071923"><title>潮汐灯塔 · 海岸信号局</title><style>:root{color-scheme:dark;--base:#081823;--panel:#112c38;--ink:#f5ebc6;--muted:#a0b7b6;--gold:#ffd982;--sea:#53cfbe}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#21404b 0,#0c202b 50%,#07141d 90%);color:var(--ink);font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif;min-height:100vh}main{max-width:1040px;margin:0 auto;padding:20px 30px}header{display:flex;align-items:center;gap:12px;margin:0 0 16px}.sigil{border:1px solid #baa879;color:var(--gold);border-radius:50%;width:40px;height:40px;text-align:center;line-height:37px;font-size:28px}small,.issue,.toolbar,.english,.eyebrow,label,footer,.telemetry strong{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}small{display:block;color:var(--gold);letter-spacing:.18em;font-size:9px}header strong{font-size:15px;letter-spacing:.08em}em,i{font-style:normal}header em,.toolbar i{color:#719694}.issue{margin-left:auto;font-size:10px;text-align:right;color:var(--muted);letter-spacing:.08em}.console{border:1px solid #637977;border-radius:8px;overflow:hidden;background:#0d252e;box-shadow:0 18px 55px #0005}.toolbar{display:flex;justify-content:space-between;gap:6px;padding:8px 15px;border-bottom:1px solid #4c6968;font-size:10px;letter-spacing:.11em;color:#b9d1cb}.statuslamp{display:inline-block;border-radius:50%;width:7px;height:7px;background:var(--sea);margin-right:4px}#stage{position:relative;background:#193944}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}.telemetry{display:grid;grid-template-columns:1.15fr 1.6fr 1fr 1fr;border-top:1px solid #577773}.telemetry>div{position:relative;padding:8px 15px;border-right:1px solid #355057;min-width:0}.telemetry>div:last-child{border:0}.telemetry label{color:var(--muted);letter-spacing:.08em;font-size:10px;display:block}.telemetry strong{font-size:17px;letter-spacing:.08em;font-weight:600}.meter{width:57px;border:1px solid #678580;height:6px;display:inline-block;margin-left:6px;vertical-align:middle}.meter i{display:block;background:var(--sea);height:100%;width:0%}#lights{color:var(--gold)}#veil{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;background:linear-gradient(90deg,#081e2bf2,#102b35e0 45%,#14293620 78%)}#veil[hidden]{display:none}.card{max-width:52%;padding:5%}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.14em}h1{font-size:clamp(34px,6vw,77px);letter-spacing:.08em;line-height:1.08;margin:14px 0 5px}.english{letter-spacing:.21em;font-size:11px;color:var(--gold);margin:0}.card>p:not(.english){font-size:14px;color:#d0dbd4;line-height:1.75}.controls{display:flex;justify-content:space-between;gap:8px;margin:12px 0}.pad,.utility{display:flex;gap:5px}button{font:600 14px system-ui,sans-serif;color:var(--ink);background:#173340;border:1px solid #547472;border-radius:5px;padding:8px 14px;cursor:pointer;touch-action:none;user-select:none}button:hover:not(:disabled),button:active:not(:disabled){background:#285059}button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button:disabled{opacity:.48;cursor:default}#primary{background:var(--gold);border-color:#f5d98c;color:#192c31;padding:11px 19px;font-size:15px}#primary span{padding-left:16px}footer{border-top:1px solid #456164;display:flex;justify-content:space-between;gap:8px;padding:10px 0;color:#b2c4be;font-size:11px}kbd{background:#213a44;border:1px solid #52666a;padding:0 4px;border-radius:3px}.sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+@media(max-width:650px){main{padding:10px}.issue{font-size:8px}.toolbar{padding:5px 7px;font-size:8px}.telemetry>div{padding:6px}.telemetry label{font-size:8px}.telemetry strong{font-size:13px}.meter{width:22px;margin-left:2px}.card{max-width:68%;padding:4%}.eyebrow,.english{font-size:8px}h1{font-size:clamp(26px,8vw,45px);margin:4px 0}.card>p:not(.english){font-size:11px;line-height:1.35;margin:6px 0}#primary{padding:5px 12px;font-size:12px}.controls button{padding:8px 10px;min-height:42px;font-size:12px}footer{flex-wrap:wrap;font-size:10px}.sigil{width:30px;height:30px;line-height:27px;font-size:21px}header{margin:0 0 8px}.card #primary{min-height:32px}}
+</style><body>
+<main><header><div class="sigil" aria-hidden="true">✷</div><div><small>COASTAL SIGNAL AUTHORITY</small><strong>海岸信号局 <em>/</em> 航标维护处</strong></div><span class="issue">FIELD RECORD &nbsp; 003<br>西岸 · 夜班巡检</span></header>
+<section class="console" aria-label="潮汐灯塔游戏">
+<div class="toolbar"><span><b class="statuslamp"></b> SIGNAL FIELD <i>／</i> 近岸遥测</span><span id="sector">第一海区 · 旧港</span></div>
+<div id="stage"><canvas id="scene" width="960" height="540" role="img" aria-label="灯塔海岸、悬浮栈桥与当前海面，键盘或屏幕按钮操控巡灯员。"></canvas>
+<div id="veil"><div class="card"><div class="eyebrow" id="kicker">沿岸信号录 &nbsp; • &nbsp; 03 / 夜潮</div><h1 id="headline">潮汐灯塔</h1><p class="english" id="subtitle">TIDEBOUND &nbsp; / &nbsp; LIGHTHOUSE</p><p id="brief">穿过三段潮汐栈道，依次点亮沿岸航灯。低滩会被淹没，等海水回落再起跳。</p><button id="primary">开始巡灯 <span>→</span></button></div></div></div>
+<div class="telemetry"><div><label>灯站 / SIGNAL</label><strong id="lights">○ ○ ○</strong></div><div><label>潮位 / TIDE</label><strong id="tide">低潮</strong><div class="meter"><i id="bar"></i></div></div><div><label>用时 / SHIFT</label><strong id="time">00:00</strong></div><div><label>落水 / FALLS</label><strong id="falls">00</strong></div></div></section>
+<div class="controls"><div class="pad"><button id="left" aria-label="向左移动">◀</button><button id="right" aria-label="向右移动">▶</button><button id="jump" aria-label="跳跃">跳跃 ↑</button></div><div class="utility"><button id="pause" disabled>暂停 P</button><button id="restart" disabled>重开 R</button></div></div>
+<footer><span><kbd>←</kbd> <kbd>→</kbd> / A D 移动 &nbsp; <kbd>空格</kbd> / W 跳跃</span><span>航灯自动记录进度 · 刷新后重置</span></footer>
+<p id="announce" aria-live="polite" class="sr"></p></main>
+<script>/* Generated from 02-input/level-map.json; no requests, modules or build step. */
+globalThis.TIDE_MAP = {
+  "name":"潮汐灯塔","edition":"01","world":{"width":2800,"height":540},
+  "physics":{"step":0.016666666666666666,"speed":245,"acceleration":1750,"gravity":1850,"jump":680,"coyote":0.10,"buffer":0.12,"waterPeriod":12,"waterCenter":469,"waterAmplitude":42,"playerWidth":22,"playerHeight":33},
+  "platforms":[
+   {"id":"P00","x":0,"y":399,"w":248,"kind":"rock"},
+   {"id":"P01","x":297,"y":374,"w":102,"kind":"pier"},
+   {"id":"P02","x":464,"y":349,"w":111,"kind":"rock"},
+   {"id":"P03","x":634,"y":393,"w":119,"kind":"lift","axis":"x","amp":23,"period":4.7},
+   {"id":"P04","x":825,"y":362,"w":205,"kind":"rock","station":1},
+   {"id":"P05","x":1092,"y":406,"w":90,"kind":"pier"},
+   {"id":"P06","x":1232,"y":442,"w":127,"kind":"tidal"},
+   {"id":"P07","x":1412,"y":393,"w":104,"kind":"lift","axis":"y","amp":25,"period":5.2},
+   {"id":"P08","x":1580,"y":362,"w":189,"kind":"rock","station":2},
+   {"id":"P09","x":1830,"y":337,"w":101,"kind":"pier"},
+   {"id":"P10","x":1981,"y":375,"w":107,"kind":"lift","axis":"x","amp":35,"period":4.2},
+   {"id":"P11","x":2171,"y":411,"w":88,"kind":"pier"},
+   {"id":"P12","x":2311,"y":440,"w":111,"kind":"tidal"},
+   {"id":"P13","x":2464,"y":379,"w":112,"kind":"lift","axis":"y","amp":25,"period":4.8},
+   {"id":"P14","x":2632,"y":351,"w":168,"kind":"rock","station":3}
+  ],
+  "stations":[{"id":1,"name":"观测哨","platform":"P04"},{"id":2,"name":"潮汐闸","platform":"P08"},{"id":3,"name":"远望灯","platform":"P14"}]
+}
+;
+</script><script>/* Tide Lighthouse. Pure deterministic 60 Hz simulation: no DOM, audio or network. */
+(function(g){
+'use strict';
+const L=g.TIDE_MAP,C=L.physics,F=C.step,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),tau=2*Math.PI;
+function tide(t){return C.waterCenter+C.waterAmplitude*Math.cos(tau*t/C.waterPeriod)}
+function platform(i,t){const p=L.platforms[i],s=p.amp?Math.sin(tau*t/p.period)*p.amp:0;return {...p,x:p.x+(p.axis==='x'?s:0),y:p.y+(p.axis==='y'?s:0)}}
+function checkpoint(s){const p=s.beacons?L.platforms.find(q=>q.station===s.beacons):L.platforms[0];return {x:p.x+(s.beacons?p.w*.48:73),y:p.y-C.playerHeight,ground:L.platforms.indexOf(p)}}
+function spawn(s){Object.assign(s,checkpoint(s),{vx:0,vy:0,coyote:C.coyote,buffer:0,held:false,direction:1});}
+function fresh(){const s={time:0,clock:0,beacons:0,deaths:0,mode:'play',flash:0,last:'',lastSerial:0};spawn(s);return s}
+function event(s,e){s.last=e;s.lastSerial++}
+function step(s,input={}){
+ if(s.mode!=='play')return;
+ s.time+=F;s.clock+=F;s.flash=Math.max(0,s.flash-F);
+ const direction=clamp((input.right?1:0)-(input.left?1:0),-1,1);
+ const beforeGround=s.ground,prevTime=s.time-F;
+ if(beforeGround>=0){const p=platform(beforeGround,s.time),old=platform(beforeGround,prevTime);s.x+=p.x-old.x;s.y+=p.y-old.y;}
+ let oldFoot=s.y+C.playerHeight,oldX=s.x;
+ if(input.jump&&!s.held)s.buffer=C.buffer;else s.buffer=Math.max(0,s.buffer-F);s.held=!!input.jump;
+ s.coyote=beforeGround>=0?C.coyote:Math.max(0,s.coyote-F);
+ s.vx+=clamp(direction*C.speed-s.vx,-F*C.acceleration,F*C.acceleration);
+ if(direction)s.direction=direction;
+ if(s.buffer>0&&s.coyote>0){s.vy=-C.jump;s.ground=-1;s.coyote=0;s.buffer=0;event(s,'jump')}
+ s.vy=Math.min(1000,s.vy+C.gravity*F);s.x=clamp(s.x+s.vx*F,0,L.world.width-C.playerWidth);s.y+=s.vy*F;
+ s.ground=-1;
+ if(s.vy>=0){const foot=s.y+C.playerHeight;for(let i=0;i<L.platforms.length;i++){
+  const p=platform(i,s.time),old=platform(i,prevTime);
+  if(oldFoot<=Math.max(old.y,p.y)+1 && foot>=p.y && s.x+C.playerWidth>p.x+1&&s.x<p.x+p.w-1){
+   s.y=p.y-C.playerHeight;s.vy=0;s.ground=i;break;
+  }
+ }}
+ if(s.y+C.playerHeight>=tide(s.time)){s.deaths++;spawn(s);s.flash=.6;event(s,'respawn');return}
+ if(s.ground>=0){const p=platform(s.ground,s.time), light=p.x+p.w*.51;
+  if(p.station===s.beacons+1&&Math.abs(s.x+C.playerWidth/2-light)<32){s.beacons++;event(s,'beacon');if(s.beacons===3){s.mode='won';event(s,'won')}}
+ }
+}
+g.TideEngine={L,C,F,tide,platform,fresh,step,clamp};
+})(globalThis);
+</script><script>(function(g){
+'use strict';const E=g.TideEngine,W=960,H=540,tau=Math.PI*2;
+function painter(canvas){
+ const c=canvas.getContext('2d');let camera=0,seed=7727;const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+ const stars=Array.from({length:81},()=>[rnd()*1100,rnd()*196, .5+rnd()*1.3,rnd()]);
+ const panes=Array.from({length:48},()=>[rnd()*3100,rnd(),rnd()]);
+ function path(pts,fill,stroke,width=1){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));if(fill){c.closePath();c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}}
+ function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+ function circle(x,y,r,col){c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=col;c.fill()}
+ function line(x,y,X,Y,col,width=1){path([[x,y],[X,Y]],null,col,width)}
+ function text(str,x,y,col,size=11,align='left'){c.save();c.font='600 '+size+'px ui-monospace, monospace';c.textAlign=align;c.fillStyle=col;c.fillText(str,x,y);c.restore()}
+ function hill(cam,f,y,amp,fill){const p=[[-5,H],[-5,y]];for(let x=-5;x<W+10;x+=10){let z=x+cam*f;p.push([x,y+Math.sin(z*.006)*amp+Math.sin(z*.014+1)*amp*.52+Math.cos(z*.022)*amp*.27])}p.push([W+5,H]);path(p,fill)}
+ function tower(x,base,scale,lit,t){c.save();c.translate(x,base);c.scale(scale,scale);
+  if(lit){c.save();let w=.65+.25*Math.cos(t*.6);path([[0,-106],[-220*w,-126],[-223*w,-91]],'#fbe29b20');path([[0,-106],[198*w,-128],[200*w,-94]],'#fbe29b1c');c.restore()}
+  path([[-19,0],[-9,-94],[9,-94],[18,0]],'#e0ceb1','#33494c',1.5);
+  path([[0,-92],[9,-92],[18,0],[2,0]],'#9fa99a');
+  path([[-15,-40],[13,-41],[15,-25],[-16,-25]],'#ae6655');
+  path([[-11,-74],[10,-74],[12,-62],[-13,-62]],'#ae6655');
+  rect(-16,-96,32,4,'#283e41');rect(-9,-112,18,15,lit?'#ffe6a1':'#aebcaa');rect(-7,-111,2,13,'#456268');rect(4,-111,2,13,'#456268');
+  path([[-15,-112],[0,-126],[15,-112]],'#343f46');line(0,-126,0,-132,'#293b45',2);
+  rect(-3,-19,7,19,'#394b4a');rect(-1,-54,4,6,'#465250');c.restore()
+ }
+ function land(p,i,s){const x=p.x-camera,y=p.y,w=p.w;if(x>W+40||x+w<-40)return;
+  if(p.kind==='rock'){
+   path([[x,y+3],[x+w,y+3],[x+w-5,y+26],[x+w-17,y+41],[x+w-9,y+63],[x+w-26,535],[x+14,535],[x+7,y+56],[x+13,y+38]],'#293d47');
+   for(let j=0;j<w;j+=23){let d=Math.sin(j*2+i)*5;path([[x+j,y+7],[x+j+15,y+9],[x+j+4,y+29+d]],'#3b5054');}
+   rect(x,y,w,5,'#d4bd8e');rect(x,y+5,w,3,'#758d7e');
+   for(let j=14;j<w-10;j+=23){line(x+j,y-1,x+j+2,y-5,'#8ba698');line(x+j,y-1,x+j-2,y-4,'#8ba698')}
+  }else if(p.kind==='lift'){
+   const axis=p.axis, center=p.x+w/2-camera;
+   if(axis==='y'){line(center,p.y-p.amp-20,center,533,'#9bb0a763',2);rect(center-2,p.y+10,4,100,'#576668')}
+   else{line(x-18,y+26,x+w+18,y+26,'#748c8666',2);line(center-12,y+10,center,y+26,'#475856',3);line(center+12,y+10,center,y+26,'#475856',3)}
+   path([[x,y+2],[x+w,y+2],[x+w-7,y+15],[x+7,y+15]],'#537c7a','#172f3c',2);rect(x,y,w,3,'#b8d8bd');
+   for(let a=7;a<w-5;a+=16)path([[x+a,y+5],[x+a+6,y+5],[x+a+3,y+10]],'#d2ba7b');
+  }else{const tidal=p.kind==='tidal';for(const z of [x+10,x+w-12]){rect(z,y+5,6,H-y,'#35464a');line(z+4,y+7,z+4,H,'#607373')}
+   line(x+12,y+14,x+w-10,y+54,'#586560',3);line(x+w-10,y+14,x+12,y+54,'#586560',3);
+   rect(x,y,w,8,tidal?'#d2a077':'#c5b593');rect(x,y+8,w,4,'#4e6664');
+   for(let a=5;a<w-4;a+=14)line(x+a,y,x+a,y+7,'#645c52');
+   if(tidal){rect(x+w*.55,y-29,3,29,'#ced8bf');for(let a=0;a<4;a++)rect(x+w*.55-2,y-25+a*6,7,2,'#fdb17d')}
+  }
+  if(p.station){const cx=x+w*.51,lit=s.beacons>=p.station;
+   if(p.station===3)tower(cx+42,y,1.02,lit,s.time);
+   if(lit){const grad=c.createRadialGradient(cx,y-38,2,cx,y-38,34);grad.addColorStop(0,'#ffd78480');grad.addColorStop(1,'#ffe49b00');circle(cx,y-38,34,grad)}
+   rect(cx-3,y-33,6,33,'#45504b');rect(cx-7,y-42,14,11,lit?'#ffe6a0':'#7b9590');path([[cx-10,y-42],[cx,y-50],[cx+10,y-42]],'#425253');rect(cx-8,y-32,16,2,'#273c43');text('0'+p.station,cx+13,y-16,lit?'#ffe7ae':'#c2cdc0',10)
+  }
+ }
+ function runner(s){const x=s.x-camera,y=s.y; c.save();c.translate(x+11,y+16);c.scale(s.direction,1);
+  let swing=s.ground>=0?Math.sin(s.time*16)*Math.min(1,Math.abs(s.vx)/170):.75;
+  line(-1,7,-5-swing*4,15,'#243940',4);line(1,7,4+swing*4,15,'#273c43',4);
+  path([[-6,-4],[4,-6],[8,8],[-7,9]],'#e9a956','#594f48',1.5);
+  path([[-6,-1],[-12,2],[-10,6],[-5,5]],'#ba7056');rect(-4,-13,10,9,'#dfb895');rect(-5,-16,11,5,'#f3c880');rect(-6,-13,15,2,'#f3c880');
+  line(3,0,9,4,'#e3b58e',3);rect(8,5,5,6,'#ffe698');rect(7,4,7,2,'#705c4f');c.restore()}
+ function frame(s,screen,reduce){
+  const title=screen==='title', t=s.time;
+  const target=title?76:E.clamp(s.x-W*.32,0,E.L.world.width-W);camera=reduce||Math.abs(target-camera)>350?target:camera+(target-camera)*.115;
+  const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#132b3d');sky.addColorStop(.46,'#557278');sky.addColorStop(.75,'#b7a88b');sky.addColorStop(1,'#bac0a4');rect(0,0,W,H,sky);
+  for(const [xx,yy,r,a] of stars){let x=(xx-camera*.065+1100)%1100-70;circle(x,yy,r,'rgba(247,228,176,'+(.31+a*.4)+')')}
+  const mx=765-camera*.07;let glow=c.createRadialGradient(mx,93,7,mx,93,72);glow.addColorStop(0,'#ffe5ad5c');glow.addColorStop(1,'#ffdda000');circle(mx,93,72,glow);circle(mx,93,24,'#eaddb2');circle(mx+8,88,21,'#c5c7aa');
+  for(let i=0;i<7;i++){const x=(i*157+81-camera*.12+1400)%1120-100,y=125+i%3*18;path([[x-40,y],[x-16,y-2],[x+2,y-8],[x+26,y-8],[x+55,y]],'#d0d5bf30')}
+  hill(camera,.15,242,21,'#638284');hill(camera,.30,295,25,'#476a70');
+  let bx=753-camera*.31;tower(bx,290,.57,true,t*.4);path([[bx-60,291],[bx-12,276],[bx+14,276],[bx+56,294]],'#4e7374');
+  hill(camera,.43,353,24,'#335760');
+  for(const [xx,a,b] of panes){const x=xx-camera*.44-100;if(x>0&&x<W){const y=314+19*a;rect(x,y,2+b*3,1.5,'#c9b586')}}
+  // Sea behind the architecture; translucent foreground surface below.
+  const water=E.tide(t);const sea=c.createLinearGradient(0,water,0,H);sea.addColorStop(0,'#3d888c');sea.addColorStop(1,'#153d53');rect(0,water,W,H-water,sea);
+  for(let i=0;i<E.L.platforms.length;i++)land(E.platform(i,t),i,s);
+  runner(s);
+  const edge=[[0,H]];for(let x=0;x<=W;x+=5)edge.push([x,water+Math.sin((x+camera+t*28)*.05)*2+Math.sin((x+t*18)*.019)*1.6]);edge.push([W,H]);path(edge,'#49a6a278');path(edge.slice(1,-1),null,'#a3dfcb',2);
+  for(let k=0;k<30;k++){const x=(k*181.4-camera*.8-t*5+30000)%1040-30,y=water+11+(k*37)%72;line(x,y,x+9+k%22,y,'#b2e0ce55')}
+  // Screen-print registration marks.
+  for(const [x,y,d,e] of [[12,12,1,1],[W-12,12,-1,1],[12,H-12,1,-1],[W-12,H-12,-1,-1]]){line(x,y,x+d*10,y,'#d2d4b171');line(x,y,x,y+e*10,'#d2d4b171')}
+  if(s.flash>0&&!reduce){rect(0,0,W,H,'rgba(165,226,213,'+s.flash*.17+')')}
+  if(screen==='play'&&s.clock<5)text('01   >   '+ '向东巡灯',40,48,'#e5e4c0',13);
+ }
+ return {frame,reset(){camera=0}}}
+g.TideView={painter};
+})(globalThis)
+</script><script>(function(){
+'use strict';const $=s=>document.getElementById(s),E=globalThis.TideEngine,draw=globalThis.TideView.painter($('scene')),held=new Set(),touch={left:new Set,right:new Set,jump:new Set};let game=E.fresh(),screen='title',accum=0,prev=0,lastSerial=0,lastHud='';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0');
+function clear(){held.clear();for(const k in touch)touch[k].clear();accum=0}
+function say(msg){$('announce').textContent=msg}
+function overlay(s){clear();screen=s;const on=s!=='play';$('veil').hidden=!on;$('pause').disabled=s==='won'||s==='title';$('pause').textContent=s==='pause'?'继续 P':'暂停 P';$('restart').disabled=s==='title';if(!on)return;
+ const desc={title:['沿岸信号录 • 03 / 夜潮','潮汐灯塔','TIDEBOUND / LIGHTHOUSE','穿过三段潮汐栈道，依次点亮沿岸航灯。低滩会被淹没，等海水回落再起跳。','开始巡灯'],pause:['遥测待机 / STANDBY','巡检暂停','HOLDING POSITION','位置、潮位与计时均已冻结。按 P 或下方按钮继续。','继续巡灯'],won:['三站接通 / SIGNAL RESTORED','全线复明','ALL STATIONS ONLINE','本次巡检 '+clock(game.clock)+'，落水 '+game.deaths+' 次。三个航灯已恢复，船队可以归港。','再次巡灯']}[s];
+ ['kicker','headline','subtitle','brief'].forEach((id,i)=>$(id).textContent=desc[i]);$('primary').textContent=desc[4]+' →';if(s!=='title')$('primary').focus({preventScroll:true});say(desc[1])
+}
+function start(){game=E.fresh();lastSerial=0;draw.reset();overlay('play');say('巡灯开始，向东前进。')}
+function toggle(){if(screen==='play')overlay('pause');else if(screen==='pause')overlay('play')}
+$('primary').onclick=()=>screen==='pause'?overlay('play'):start();$('pause').onclick=toggle;$('restart').onclick=start;
+for(const k of ['left','right','jump']){
+ const b=$(k);b.addEventListener('pointerdown',ev=>{if(screen!=='play')return;ev.preventDefault();try{b.setPointerCapture(ev.pointerId)}catch{/* Detached pointer or synthetic UI test: release also clears on blur. */}touch[k].add(ev.pointerId)});
+ for(const evt of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(evt,e=>touch[k].delete(e.pointerId))
+}
+const mapped=['ArrowLeft','ArrowRight','ArrowUp','Space','KeyA','KeyD','KeyW','KeyP','Escape','KeyR'];
+window.addEventListener('keydown',e=>{if(!mapped.includes(e.code))return;if(e.code==='Space'&&e.target.tagName==='BUTTON'&&screen!=='play')return;if(screen==='title')return;e.preventDefault();if(!e.repeat){if(e.code==='KeyP'||e.code==='Escape'){toggle();return}if(e.code==='KeyR'){start();return}}if(screen==='play')held.add(e.code)});
+window.addEventListener('keyup',e=>held.delete(e.code));window.addEventListener('blur',()=>{if(screen==='play')overlay('pause');else clear()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&screen==='play')overlay('pause')});
+function updateHud(){let h=E.tide(game.time),f=Math.round(100*(511-h)/84),state=f>=78?'高 · 危险':f<=24?'低 · 可涉':Math.sin(Math.PI*2*game.time/12)>0?'涨 ↑':'退 ↓',sec=game.x<1030?'第一海区 · 旧港':game.x<1770?'第二海区 · 潮闸':'第三海区 · 远望台';let data=[game.beacons,f,state,clock(game.clock),game.deaths,sec].join('|');if(data===lastHud)return;lastHud=data;$('sector').textContent=sec;$('lights').textContent='● '.repeat(game.beacons)+'○ '.repeat(3-game.beacons);$('tide').textContent=state;$('bar').style.width=f+'%';$('time').textContent=clock(game.clock);$('falls').textContent=String(game.deaths).padStart(2,'0')}
+function frame(ts){const dt=prev?Math.min(.1,(ts-prev)/1000):0;prev=ts;if(screen==='play'){
+ accum+=dt;while(accum+1e-10>=E.F&&screen==='play'){E.step(game,{left:held.has('ArrowLeft')||held.has('KeyA')||touch.left.size,right:held.has('ArrowRight')||held.has('KeyD')||touch.right.size,jump:held.has('Space')||held.has('ArrowUp')||held.has('KeyW')||touch.jump.size});accum-=E.F;if(game.lastSerial!==lastSerial){lastSerial=game.lastSerial;if(game.last==='respawn')say('落水，已从最近灯站复位。');if(game.last==='beacon')say('第 '+game.beacons+' 座灯站已点亮。');if(game.last==='won')overlay('won')}}}
+ // Pause is a true framebuffer hold: keep the exact last rendered game frame,
+ // including the camera interpolation and transient route signage. The DOM overlay
+ // handles pause messaging; the simulation and all HUD counters remain stopped.
+ if(screen!=='pause')draw.frame(game,screen,reduce);updateHud();requestAnimationFrame(frame)}
+ overlay('title');requestAnimationFrame(frame)
+})();
+</script></body></html>

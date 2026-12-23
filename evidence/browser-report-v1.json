@@ -1,0 +1,184 @@
+{
+  "status": "PASS",
+  "scope": "Real browser CSS/Canvas DOM, synthetic keyboard and multi-pointer handlers, controlled RAF; physical devices not tested.",
+  "widths": [
+    1000,
+    320
+  ],
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "checks": [
+    {
+      "name": "1000 layout/primary-in-stage",
+      "pass": true,
+      "detail": {
+        "scrollWidth": 985,
+        "viewport": 1000,
+        "stage": [
+          923,
+          519.1875
+        ],
+        "button": [
+          77.140625,
+          443.234375,
+          196.609375,
+          486.234375
+        ]
+      }
+    },
+    {
+      "name": "1000 initial title",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1000 start and Canvas pixels",
+      "pass": true,
+      "detail": {
+        "x": 83,
+        "y": 383.75757575757575,
+        "n": 99
+      }
+    },
+    {
+      "name": "1000 keyboard movement",
+      "pass": true,
+      "detail": {
+        "before": 83,
+        "after": 137.3125
+      }
+    },
+    {
+      "name": "1000 keyboard jump",
+      "pass": true,
+      "detail": {
+        "before": 383.4895833333333,
+        "after": 305.1720430107527
+      }
+    },
+    {
+      "name": "1000 pause freezes scene/time",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1000 resume",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1000 two simultaneous pointer handlers",
+      "pass": true,
+      "detail": {
+        "before": {
+          "x": 83,
+          "y": 383.75757575757575,
+          "n": 99
+        },
+        "after": {
+          "x": 116.81111111111112,
+          "y": 288.03333333333336,
+          "n": 90
+        }
+      }
+    },
+    {
+      "name": "1000 focus-loss pause",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1000 reset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320 layout/primary-in-stage",
+      "pass": true,
+      "detail": {
+        "scrollWidth": 320,
+        "viewport": 320,
+        "stage": [
+          298,
+          167.625
+        ],
+        "button": [
+          22.90625,
+          226.625,
+          112.484375,
+          258.625
+        ]
+      }
+    },
+    {
+      "name": "320 initial title",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320 start and Canvas pixels",
+      "pass": true,
+      "detail": {
+        "x": 83,
+        "y": 383.75757575757575,
+        "n": 99
+      }
+    },
+    {
+      "name": "320 keyboard movement",
+      "pass": true,
+      "detail": {
+        "before": 83,
+        "after": 137.3125
+      }
+    },
+    {
+      "name": "320 keyboard jump",
+      "pass": true,
+      "detail": {
+        "before": 383.4895833333333,
+        "after": 305.1720430107527
+      }
+    },
+    {
+      "name": "320 pause freezes scene/time",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320 resume",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320 two simultaneous pointer handlers",
+      "pass": true,
+      "detail": {
+        "before": {
+          "x": 83,
+          "y": 383.75757575757575,
+          "n": 99
+        },
+        "after": {
+          "x": 116.81111111111112,
+          "y": 288.03333333333336,
+          "n": 90
+        }
+      }
+    },
+    {
+      "name": "320 focus-loss pause",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320 reset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "runtime errors absent",
+      "pass": true,
+      "detail": []
+    }
+  ]
+}
